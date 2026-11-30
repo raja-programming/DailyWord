@@ -1,79 +1,21 @@
-
 package com.dailyword.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
-@Entity
-@Table(name = "daily_readings")
+@Entity @Table(name = "daily_readings", uniqueConstraints = @UniqueConstraint(columnNames = "reading_date"))
 public class Reading {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
-    private LocalDate readingDate;
-
-    @Column(columnDefinition = "TEXT")
-    private String firstReading;
-
-    @Column(columnDefinition = "TEXT")
-    private String psalm;
-
-    @Column(columnDefinition = "TEXT")
-    private String secondReading;
-
-    @Column(columnDefinition = "TEXT")
-    private String gospel;
-
-    public Reading() {
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public LocalDate getReadingDate() {
-        return readingDate;
-    }
-
-    public void setReadingDate(LocalDate readingDate) {
-        this.readingDate = readingDate;
-    }
-
-    public String getFirstReading() {
-        return firstReading;
-    }
-
-    public void setFirstReading(String firstReading) {
-        this.firstReading = firstReading;
-    }
-
-    public String getPsalm() {
-        return psalm;
-    }
-
-    public void setPsalm(String psalm) {
-        this.psalm = psalm;
-    }
-
-    public String getSecondReading() {
-        return secondReading;
-    }
-
-    public void setSecondReading(String secondReading) {
-        this.secondReading = secondReading;
-    }
-
-    public String getGospel() {
-        return gospel;
-    }
-
-    public void setGospel(String gospel) {
-        this.gospel = gospel;
-    }
+  @Id @GeneratedValue(strategy = GenerationType.IDENTITY) private Long id;
+  @Column(name = "reading_date", nullable = false) private LocalDate readingDate;
+  private String title;
+  @Column(nullable = false) private String sourceName;
+  @Column(nullable = false, length = 1000) private String sourceUrl;
+  @Column(nullable = false) private String licenseNote;
+  @OneToMany(mappedBy = "reading", cascade = CascadeType.ALL, orphanRemoval = true) @OrderBy("displayOrder") private List<ReadingSection> sections = new ArrayList<>();
+  public Long getId(){return id;} public LocalDate getReadingDate(){return readingDate;} public void setReadingDate(LocalDate v){readingDate=v;}
+  public String getTitle(){return title;} public void setTitle(String v){title=v;} public String getSourceName(){return sourceName;} public void setSourceName(String v){sourceName=v;}
+  public String getSourceUrl(){return sourceUrl;} public void setSourceUrl(String v){sourceUrl=v;} public String getLicenseNote(){return licenseNote;} public void setLicenseNote(String v){licenseNote=v;}
+  public List<ReadingSection> getSections(){return sections;}
 }
