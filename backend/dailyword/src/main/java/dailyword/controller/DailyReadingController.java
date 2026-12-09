@@ -14,7 +14,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/readings")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {"http://localhost:5173", "https://daily-word-dusky.vercel.app"})
 public class DailyReadingController {
 
     private final DailyReadingService service;
@@ -56,3 +56,4 @@ public class DailyReadingController {
         return service.getArchive(year);
     }
 }
+
