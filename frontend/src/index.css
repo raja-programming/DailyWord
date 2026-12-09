@@ -1,28 +1,11 @@
-
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap');
-
-@import "tailwindcss";
-
 :root {
-  font-family: 'DM Sans', 'Noto Sans Tamil', sans-serif;
-  color: #fbf7ed;
-  background: #07140f;
+  font-family: 'Noto Sans Tamil', 'DM Sans', sans-serif;
+  color: #03130f;
+  background: #f8f4e9;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
-  --ink: #07140f;
-  --deep: #091c14;
-  --green: #103b29;
-  --green-light: #1b5038;
-  --gold: #d6b56e;
-  --gold-light: #f0d99e;
-  --cream: #fbf7ed;
-  --muted: #aebdb2;
-  --border: rgba(214,181,110,.22);
-  --serif: 'Playfair Display', Georgia, serif;
-  --tamil: 'Noto Sans Tamil', sans-serif;
 }
 
 * {
@@ -30,16 +13,29 @@
 }
 
 html {
+  min-width: 320px;
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background: var(--ink);
-  color: var(--cream);
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+::selection {
+  background: #d9b66d;
+  color: #03130f;
+}
+
+img {
+  max-width: 100%;
+  display: block;
 }
 
 button,
@@ -49,39 +45,8 @@ select {
   font: inherit;
 }
 
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
-}
-
-a {
-  transition: .3s ease;
-}
-
-button {
-  cursor: pointer;
-}
-
-img {
-  max-width: 100%;
-}
-
-#root {
-  min-height: 100vh;
-}
-
-.app {
-  min-height: 100vh;
-  overflow: hidden;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
+  html {
+    scroll-behavior: auto;
   }
 }

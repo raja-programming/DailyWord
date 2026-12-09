@@ -35,3 +35,10 @@ application-local.properties
 
 # Build files
 build/
+# Local secrets and design backups
+.env
+**/.env
+**/application-local.properties
+**/*.backup
+**/*.before-*
+**/*.all-design-backup
