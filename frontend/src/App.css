@@ -1,1347 +1,760 @@
-
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap');
+﻿@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --ink: #07140f;
-  --deep: #091c14;
-  --green: #103b29;
-  --green-light: #1b5038;
-  --gold: #d6b56e;
-  --gold-light: #f0d99e;
-  --cream: #fbf7ed;
-  --muted: #aebdb2;
-  --border: rgba(214,181,110,.22);
-  --serif: 'Playfair Display', Georgia, serif;
-  --tamil: 'Noto Sans Tamil', sans-serif;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
+  font-family: 'DM Sans', 'Noto Sans Tamil', sans-serif;
+  color: #263044;
+  background: #f7f5f0;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
   scroll-behavior: smooth;
-  scroll-padding-top: 85px;
+  --navy: #17243a;
+  --navy-light: #253650;
+  --gold: #bd9658;
+  --gold-light: #e5c995;
+  --ivory: #f7f5f0;
+  --white: #fffefa;
+  --muted: #747b86;
 }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-  margin: 0;
-  background: var(--ink);
-  color: var(--cream);
-  font-family: 'DM Sans', var(--tamil), sans-serif;
-  -webkit-font-smoothing: antialiased;
+  min-width: 320px;
+  background: var(--ivory);
 }
 
-button, input {
-  font: inherit;
+button, input { font: inherit; }
+a { color: inherit; text-decoration: none; }
+.app { width: 100%; overflow: hidden; }
+
+.announcement {
+  padding: 10px 15px;
+  text-align: center;
+  color: #f4dfb8;
+  background: #111c2e;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .4px;
 }
 
-button, a {
-  -webkit-tap-highlight-color: transparent;
-}
-
-a {
-  transition: .3s ease;
-}
-
-.app {
-  overflow: hidden;
-  min-height: 100vh;
-}
-
-/* NAVIGATION */
-
-header {
-  height: 82px;
-  padding: 0 clamp(22px, 7vw, 115px);
+.site-header {
+  min-height: 84px;
+  padding: 14px 8%;
   display: flex;
   align-items: center;
-  gap: 35px;
+  justify-content: space-between;
+  gap: 25px;
+  background: rgba(255,254,250,.96);
+  border-bottom: 1px solid #e9e3d8;
   position: sticky;
   top: 0;
-  z-index: 100;
-  background: rgba(7,20,15,.91);
-  border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  z-index: 20;
+  backdrop-filter: blur(16px);
 }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-shrink: 0;
-  font-size: 22px;
+.logo { display: flex; align-items: center; gap: 13px; }
+
+.logo-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  color: var(--gold-light);
+  background: var(--navy);
+  font-size: 25px;
+}
+
+.logo strong {
+  display: block;
+  color: var(--navy);
+  font-size: 23px;
   font-weight: 800;
-  color: var(--cream);
-  text-decoration: none;
   letter-spacing: -.7px;
 }
 
-.brand b {
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--gold);
-  border-radius: 50%;
-  color: var(--gold);
-  font-size: 23px;
-  font-weight: 400;
-  box-shadow: 0 0 22px rgba(214,181,110,.12);
-}
-
-.brand span {
-  display: grid;
-}
-
-.brand small {
+.logo small {
+  display: block;
   margin-top: 3px;
-  font-size: 8px;
-  letter-spacing: 2.2px;
-  color: var(--gold);
-  font-weight: 500;
+  color: #85817a;
+  font-family: 'Noto Sans Tamil', sans-serif;
+  font-size: 11px;
 }
 
-nav {
+.main-nav {
   display: flex;
   align-items: center;
-  gap: clamp(15px, 2vw, 28px);
-  margin: auto;
+  gap: 30px;
 }
 
-nav a,
-.outline {
-  color: var(--muted);
-  font-size: 11px;
-  text-decoration: none;
+.main-nav a {
+  position: relative;
+  color: #4d5665;
+  font-family: 'Noto Sans Tamil', sans-serif;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: .3px;
+  transition: color .25s;
 }
 
-nav a:hover {
-  color: var(--gold);
-}
+.main-nav a:hover { color: #a47b3f; }
 
-.outline {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  padding: 12px 19px;
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  color: var(--gold-light);
-}
-
-.outline:hover {
+.main-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 0;
+  height: 2px;
   background: var(--gold);
-  color: var(--ink);
-  border-color: var(--gold);
+  transition: width .25s;
 }
 
-.menu {
-  display: none;
-}
+.main-nav a:hover::after { width: 100%; }
 
-/* HERO */
+/* Hero */
 
 .hero {
-  min-height: 690px;
-  padding: 100px clamp(24px, 10vw, 155px);
-  display: grid;
-  grid-template-columns: 1.1fr .9fr;
+  min-height: 570px;
+  padding: 75px 10%;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 35px;
   position: relative;
   isolation: isolate;
   background:
-    radial-gradient(ellipse at 80% 45%, rgba(39,103,68,.32), transparent 40%),
-    radial-gradient(ellipse at 15% 100%, rgba(214,181,110,.08), transparent 40%),
-    linear-gradient(120deg, #07140f, #0c281c 70%, #102f21);
+    radial-gradient(ellipse at 78% 50%, #344967 0%, transparent 38%),
+    linear-gradient(120deg, #111c2e, #1c2d47 65%, #263954);
+  animation: premiumFade 1s ease both;
 }
 
 .hero::before {
   content: '';
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: .12;
-  background-image: radial-gradient(rgba(255,255,255,.3) .6px, transparent .6px);
-  background-size: 7px 7px;
+  inset: 25px;
+  border: 1px solid #d6b77c25;
   pointer-events: none;
+  z-index: -1;
 }
 
-.hero > div:first-child {
-  animation: revealUp .9s ease both;
+.hero-content {
+  max-width: 650px;
+  color: white;
+  position: relative;
+  z-index: 2;
 }
 
-.eyebrow {
-  color: var(--gold);
+.eyebrow, .section-eyebrow {
+  display: inline-block;
+  color: #b28b50;
   font-size: 10px;
-  letter-spacing: 3px;
-  font-weight: 700;
-  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 2.5px;
 }
+
+.hero .eyebrow { color: #e1c28d; }
 
 .hero h1 {
-  margin: 30px 0 20px;
-  font: 700 clamp(48px, 6.5vw, 88px)/1.03 var(--serif);
-  letter-spacing: -3px;
-}
-
-.hero h1 i {
-  color: var(--gold);
-  font-style: normal;
-}
-
-.hero h2 {
-  margin: 25px 0 14px;
-  font: 600 clamp(17px, 2vw, 23px)/1.8 var(--tamil);
-  color: var(--gold-light);
-}
-
-.hero > div > p:not(.eyebrow) {
-  max-width: 540px;
-  color: var(--muted);
-  font: 14px/2.1 var(--tamil);
-}
-
-time {
-  display: block;
-  margin: 27px 0;
-  color: #e5d9bd;
-  font-size: 12px;
-  letter-spacing: .5px;
-}
-
-.gold {
-  display: inline-flex;
-  align-items: center;
-  gap: 22px;
-  padding: 16px 23px;
-  background: linear-gradient(120deg, #f0d99e, #bd9148);
-  color: #132219;
-  text-decoration: none;
-  font-size: 11px;
+  margin-top: 22px;
+  color: #fffefa;
+  font-family: 'Noto Sans Tamil', sans-serif;
+  font-size: clamp(35px, 4.6vw, 59px);
+  line-height: 1.55;
   font-weight: 800;
-  letter-spacing: .5px;
-  border-radius: 3px;
-  box-shadow: 0 8px 30px rgba(214,181,110,.12);
+  letter-spacing: -.7px;
 }
 
-.gold:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 35px rgba(214,181,110,.25);
+.hero h1 span { color: #e6c58d; }
+
+.hero-content > p {
+  max-width: 520px;
+  margin-top: 18px;
+  color: #d5dbe3;
+  font-family: 'Noto Sans Tamil', sans-serif;
+  font-size: 15px;
+  line-height: 2.1;
 }
 
-.gold span {
-  font-size: 18px;
-}
-
-/* HERO ART */
-
-.hero-art {
-  height: 420px;
-  position: relative;
-  display: grid;
-  place-items: center;
-  animation: revealUp 1.2s ease both;
-}
-
-.rays {
-  width: min(310px, 80%);
-  aspect-ratio: 1;
-  border: 1px solid rgba(214,181,110,.42);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 24px rgba(214,181,110,.035),
-    0 0 0 48px rgba(214,181,110,.025),
-    0 0 90px rgba(214,181,110,.12);
-  animation: breathe 5s ease-in-out infinite;
-}
-
-.cross {
-  position: absolute;
-  top: 4px;
-  right: 20%;
-  font-size: 64px;
-  color: var(--gold);
-  text-shadow: 0 0 35px rgba(214,181,110,.35);
-}
-
-.book {
-  position: absolute;
-  width: 195px;
-  height: 255px;
-  padding: 30px;
+.hero-date {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  gap: 7px;
+  margin-top: 24px;
+  font-family: 'Noto Sans Tamil', sans-serif;
+}
+
+.hero-date span { color: #c5cbd3; font-size: 12px; }
+.hero-date strong { color: #f5dfb7; font-size: 16px; }
+
+.primary-button {
+  display: inline-flex;
   align-items: center;
-  gap: 13px;
-  color: #493319;
-  background: linear-gradient(135deg, #98703b, #f1d58e 48%, #a77b3d);
-  border: 3px solid #c8a45f;
-  outline: 1px solid rgba(240,217,158,.5);
-  outline-offset: 6px;
-  border-radius: 3px;
-  box-shadow: 15px 25px 55px rgba(0,0,0,.55);
-  transform: rotate(-5deg);
-  animation: bookFloat 6s ease-in-out infinite;
-}
-
-.book strong {
-  font: 700 36px var(--serif);
-}
-
-.book em {
-  font-size: 30px;
-  font-style: normal;
-}
-
-.book small {
-  font-size: 8px;
-  letter-spacing: 2px;
-}
-
-/* TRUST STRIP */
-
-.trust {
-  display: flex;
   justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: clamp(20px, 7vw, 100px);
-  padding: 23px;
-  background: #0b2419;
-  border-block: 1px solid var(--border);
-  color: var(--gold);
-  font-size: 11px;
-  letter-spacing: .5px;
-}
-
-/* READINGS */
-
-.readings {
-  padding: 105px max(7vw, 24px);
-  text-align: center;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(35,82,54,.22), transparent 48%),
-    linear-gradient(#07140f, #0a2117);
-}
-
-.readings h2,
-.archive h2 {
-  margin: 20px 0 35px;
-  font: 600 clamp(23px, 3vw, 36px)/1.7 var(--tamil);
-}
-
-.picker {
-  max-width: 680px;
-  margin: 0 auto 35px;
-  display: flex;
-  justify-content: center;
-  align-items: end;
-  gap: 12px;
-}
-
-.picker label {
-  display: grid;
-  gap: 9px;
-  text-align: left;
-  color: var(--gold);
-  font: 12px var(--tamil);
-}
-
-.picker input,
-.picker button,
-.years button,
-.months button {
-  border: 1px solid rgba(214,181,110,.3);
-  border-radius: 4px;
-  padding: 13px 15px;
-  background: rgba(15,48,32,.8);
-  color: var(--cream);
-  cursor: pointer;
-  transition: .25s ease;
-}
-
-.picker button:hover,
-.months button:hover {
-  border-color: var(--gold);
-  background: #19452f;
-  transform: translateY(-2px);
-}
-
-.picker button:disabled {
-  opacity: .35;
-  cursor: not-allowed;
-  transform: none;
-}
-
-.picker input:focus {
-  outline: 1px solid var(--gold);
-}
-
-/* STATUS MESSAGES */
-
-.notice {
-  max-width: 760px;
-  margin: 25px auto;
-  padding: 23px;
-  background: rgba(214,181,110,.07);
-  border: 1px solid rgba(214,181,110,.3);
-  border-radius: 5px;
-  color: var(--cream);
-  font: 14px/2 var(--tamil);
-}
-
-.error {
-  border-color: #c46e6e;
-  color: #ffd1d1;
-}
-
-/* LICENSED READINGS */
-
-.licensed {
-  max-width: 880px;
-  margin: 35px auto;
-  padding: clamp(22px, 5vw, 45px);
-  text-align: left;
-  background: var(--cream);
-  color: #193529;
-  border-radius: 5px;
-  box-shadow: 0 20px 60px rgba(0,0,0,.2);
-}
-
-.licensed h3 {
-  font: 600 23px/1.8 var(--tamil);
-  color: #183b29;
-}
-
-.source {
-  font-size: 10px;
-  letter-spacing: 1px;
-  color: #927039;
-}
-
-.reading {
-  padding: 27px 0;
-  border-top: 1px solid #dfd3bb;
-}
-
-.reading > p {
-  color: #98743c;
-  font: 700 13px var(--tamil);
-}
-
-.reading h4 {
-  font: 600 16px/1.8 var(--tamil);
-  color: #274b36;
-}
-
-.reading div {
-  white-space: pre-line;
-  font: 16px/2.2 var(--tamil);
-  color: #354a3d;
-}
-
-.licensed small {
-  color: #758177;
-  font-size: 11px;
-  overflow-wrap: anywhere;
-}
-
-/* OFFICIAL WIDGET */
-
-.official {
-  max-width: 880px;
-  margin: 60px auto 0;
-  padding: clamp(22px, 4vw, 38px);
-  text-align: left;
-  background: #f8f2e6;
-  color: #183729;
-  border: 1px solid #d9c69f;
-  border-radius: 5px;
-}
-
-.official h3 {
-  font: 600 21px/1.8 var(--tamil);
-}
-
-.official > p:not(.eyebrow) {
-  color: #5b6c60;
-  font: 13px/2 var(--tamil);
-}
-
-.widget-wrap {
-  margin-top: 25px;
-  text-align: left;
-  overflow-wrap: anywhere;
-}
-
-.cg_mrc_widget_tam {
-  font-family: var(--tamil);
-  max-width: 100%;
-}
-
-/* VERSE AND ABOUT */
-
-.verse,
-.about {
-  position: relative;
-  padding: 105px 24px;
-  text-align: center;
-  background:
-    radial-gradient(ellipse at center, rgba(36,91,57,.24), transparent 55%),
-    #07140f;
-}
-
-.verse h2,
-.about h2 {
-  margin: 20px 0;
-  font: 600 clamp(23px, 3vw, 34px)/1.8 var(--tamil);
-  color: var(--gold-light);
-}
-
-.verse > p:not(.eyebrow),
-.about > p:not(.eyebrow) {
-  max-width: 730px;
-  margin: 22px auto 32px;
-  color: var(--muted);
-  font: 14px/2.2 var(--tamil);
-}
-
-/* ARCHIVE */
-
-.archive {
-  padding: 105px max(7vw, 24px);
-  text-align: center;
-  color: #193729;
-  background: #f6f1e6;
-}
-
-.archive .eyebrow {
-  color: #98733a;
-}
-
-.archive h2 {
-  color: #193729;
-}
-
-.years {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 35px;
-}
-
-.years button {
-  min-width: 75px;
-  background: transparent;
-  color: #294a37;
-  border-color: #d5c7a9;
-}
-
-.years button:hover,
-.years button.active {
-  background: #17452e;
-  border-color: #17452e;
-  color: #f8e5b6;
-}
-
-.months {
-  max-width: 1050px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-  gap: 20px;
-  text-align: left;
-}
-
-.months > div {
-  padding: 25px;
-  background: #fffdf8;
-  border: 1px solid #e3d8c3;
-  border-radius: 5px;
+  margin-top: 27px;
+  padding: 15px 25px;
+  border: 1px solid #e0c18c;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #e5c995, #bd9658);
+  color: #17243a;
+  font-family: 'Noto Sans Tamil', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
   transition: .3s ease;
+  box-shadow: 0 8px 25px #080f1c40;
 }
 
-.months > div:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 35px rgba(37,61,43,.09);
+.primary-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 13px 30px #080f1c60;
 }
 
-.months h3 {
-  margin-top: 0;
-  color: #244b35;
-  font: 600 17px var(--tamil);
+/* Decorative Bible illustration */
+
+.hero-bible-art {
+  width: 390px;
+  height: 310px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  position: relative;
+  animation: bibleFloat 5s ease-in-out infinite;
 }
 
-.months button {
+.bible-glow {
+  position: absolute;
+  width: 260px;
+  height: 220px;
+  border-radius: 50%;
+  background: #e3c58c20;
+  filter: blur(40px);
+}
+
+.open-bible {
+  width: 310px;
+  height: 190px;
+  display: flex;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 25px 22px #080f1c70);
+  transform: perspective(650px) rotateX(8deg);
+}
+
+.bible-page {
+  width: 50%;
+  height: 100%;
+  padding: 23px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: linear-gradient(110deg, #fff9e9, #e9d9b7);
+  border-top: 5px solid #bd9658;
+  border-bottom: 7px solid #9b7443;
+}
+
+.bible-left {
+  border-radius: 12px 3px 3px 8px;
+  transform: skewY(3deg);
+}
+
+.bible-right {
+  border-radius: 3px 12px 8px 3px;
+  transform: skewY(-3deg);
+}
+
+.bible-page-cross {
+  color: #a57c42;
+  font-size: 25px;
+  text-align: center;
+}
+
+.bible-page-heading {
+  color: #80613a;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.bible-lines {
+  display: block;
   width: 100%;
-  margin-top: 10px;
-  text-align: left;
-  background: #f6f1e6;
-  color: #284533;
-  border-color: #e4d9c2;
+  height: 3px;
+  border-radius: 5px;
+  background: #b7a17d80;
+}
+
+.bible-lines.short { width: 65%; }
+
+.bible-spine {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 7px;
+  height: 100%;
+  background: linear-gradient(90deg, #99713d, #f2dfb9, #99713d);
+  transform: translateX(-50%);
+}
+
+.bible-art-shadow {
+  position: absolute;
+  bottom: 33px;
+  width: 260px;
+  height: 18px;
+  border-radius: 50%;
+  background: #070e19;
+  filter: blur(13px);
+}
+
+/* Intro */
+
+.intro-section {
+  max-width: 850px;
+  margin: auto;
+  padding: 85px 25px 55px;
+  text-align: center;
+}
+
+.intro-section h2,
+.section-heading h2,
+.archive-section h2,
+.about-section h2,
+.reflection-section h2 {
+  margin-top: 14px;
+  color: var(--navy);
+  font-family: 'Noto Sans Tamil', sans-serif;
+  font-size: clamp(23px, 3vw, 32px);
+  font-weight: 800;
+  line-height: 1.6;
+}
+
+.intro-section p,
+.archive-section > p,
+.about-section p {
+  margin-top: 15px;
+  color: var(--muted);
+  font-family: 'Noto Sans Tamil', sans-serif;
+  font-size: 14px;
+  line-height: 2.1;
+}
+
+/* Daily readings */
+
+.readings-section {
+  max-width: 1160px;
+  margin: auto;
+  padding: 45px 25px 90px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #e5dfd3;
+}
+
+.section-heading h2 { font-size: 27px; }
+.section-heading p {
+  margin-top: 9px;
+  color: var(--muted);
+  font-family: 'Noto Sans Tamil', sans-serif;
   font-size: 13px;
 }
 
-.months small {
-  display: block;
-  margin-top: 6px;
-  color: #7c887d;
-  font: 12px var(--tamil);
+.cross-decoration {
+  color: var(--gold);
+  font-size: 44px;
+  animation: bibleFloat 4s ease-in-out infinite;
 }
 
-/* FOOTER */
-
-footer {
-  padding: 42px max(7vw, 24px);
+.liturgical-day {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 25px;
+  justify-content: center;
+  gap: 10px;
+  margin: 28px auto;
+  padding: 17px;
+  border: 1px solid #e5d5b8;
+  border-radius: 8px;
+  background: #f0e9dc;
+  color: #36445a;
+  font-family: 'Noto Sans Tamil', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.readings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 23px;
+  margin-top: 30px;
+}
+
+.reading-card {
+  min-height: 220px;
+  height: auto;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #e8e1d5;
+  border-radius: 12px;
+  background: var(--white);
+  box-shadow: 0 8px 28px #17243a0b;
+  transition: transform .3s, box-shadow .3s, border-color .3s;
+}
+
+.reading-card:hover {
+  transform: translateY(-6px);
+  border-color: #c7a66f;
+  box-shadow: 0 17px 35px #17243a15;
+}
+
+.reading-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.reading-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #f1ebdf;
+  font-size: 22px;
+}
+
+.reading-number {
+  color: #c7b18e;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.reading-subtitle {
+  display: block;
+  margin-top: 22px;
+  color: #a17b43;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.reading-card h3 {
+  margin-top: 9px;
+  color: var(--navy);
+  font-family: 'Noto Sans Tamil', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.reading-reference {
+  margin-top: 12px;
+  color: #8d7048;
+  font-family: 'Noto Sans Tamil', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.reading-full-text {
+  margin-top: 22px;
+  padding: 22px;
+  border-left: 3px solid var(--gold);
+  border-radius: 7px;
+  background: #f7f4ed;
+  color: #3c414b;
+  font-family: 'Noto Sans Tamil', sans-serif;
+  font-size: 16px;
+  line-height: 2.1;
+  white-space: pre-line;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.source-link {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.source-link a {
+  display: inline-block;
+  padding: 12px 21px;
+  border: 1px solid #c8a66d;
+  border-radius: 6px;
+  color: var(--navy);
+  font-family: 'Noto Sans Tamil', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .25s;
+}
+
+.source-link a:hover {
+  color: white;
+  background: var(--navy);
+}
+
+.reading-day-navigation {
+  display: flex;
+  justify-content: center;
   flex-wrap: wrap;
-  background: #040e0a;
-  border-top: 1px solid var(--border);
+  gap: 12px;
+  margin-top: 35px;
+}
+
+.reading-day-navigation button {
+  padding: 12px 20px;
+  border: 1px solid #d9cbb2;
+  border-radius: 6px;
+  background: white;
+  color: var(--navy);
+  font-family: 'Noto Sans Tamil', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.reading-day-navigation button:hover:not(:disabled) {
+  color: white;
+  background: var(--navy);
+}
+
+.reading-day-navigation button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+/* Loading and messages */
+
+.loading-message, .error-message, .empty-message {
+  padding: 55px 20px;
+  text-align: center;
+  font-family: 'Noto Sans Tamil', sans-serif;
+}
+
+.loading-message p {
+  margin-top: 18px;
   color: var(--muted);
+  font-size: 14px;
+}
+
+.loader {
+  width: 42px;
+  height: 42px;
+  margin: auto;
+  border: 4px solid #e8e1d5;
+  border-top-color: var(--navy);
+  border-right-color: var(--gold);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+
+.error-message { color: #9b403b; }
+.error-message h3 { font-size: 19px; }
+.error-message p { margin-top: 12px; font-size: 14px; }
+
+/* Reflection */
+
+.reflection-section {
+  padding: 85px 25px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 20%, #d6b77c18, transparent 30%),
+    radial-gradient(circle at 85% 80%, #d6b77c18, transparent 30%),
+    var(--navy);
+  color: white;
+  text-align: center;
+}
+
+.reflection-section .section-eyebrow { color: var(--gold-light); }
+.reflection-section h2 { color: white; }
+.reflection-section p {
+  max-width: 760px;
+  margin: 18px auto 0;
+  color: #e1e4e9;
+  font-family: 'Noto Sans Tamil', sans-serif;
+  font-size: 17px;
+  line-height: 2.2;
+}
+
+.bible-reference {
+  display: inline-block;
+  margin-top: 22px;
+  color: var(--gold-light);
+  font-family: 'Noto Sans Tamil', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Archive */
+
+.archive-section {
+  padding: 85px 25px;
+  text-align: center;
+  background: #efebe2;
+}
+
+.archive-section > p { max-width: 650px; margin-left: auto; margin-right: auto; }
+
+.archive-date-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 28px;
+}
+
+.archive-date-picker input {
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid #d8cbb5;
+  border-radius: 6px;
+  background: white;
+  color: var(--navy);
+  outline: none;
+}
+
+.archive-date-picker input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px #bd965822;
+}
+
+/* About */
+
+.about-section {
+  max-width: 900px;
+  margin: auto;
+  padding: 85px 25px;
+  text-align: center;
+}
+
+/* Footer */
+
+.site-footer {
+  padding: 40px 20px;
+  background: #111c2e;
+  color: #f4ead7;
+  text-align: center;
+}
+
+.footer-logo {
+  color: #e5c995;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.site-footer p {
+  margin-top: 10px;
+  color: #d1d5dc;
+  font-family: 'Noto Sans Tamil', sans-serif;
+  font-size: 13px;
+}
+
+.site-footer small {
+  display: block;
+  margin-top: 18px;
+  color: #9ca6b5;
   font-size: 11px;
 }
 
-footer a {
-  color: var(--gold);
-  text-decoration: none;
+/* Animations */
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes bibleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
 
-footer a:hover {
-  color: var(--gold-light);
+@keyframes premiumFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-/* ANIMATIONS */
+/* Responsive */
 
-@keyframes revealUp {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes breathe {
-  0%, 100% {
-    transform: scale(1);
-    opacity: .8;
-  }
-  50% {
-    transform: scale(1.045);
-    opacity: 1;
-  }
-}
-
-@keyframes bookFloat {
-  0%, 100% {
-    transform: translateY(0) rotate(-5deg);
-  }
-  50% {
-    transform: translateY(-12px) rotate(-3deg);
-  }
-}
-
-/* RESPONSIVE TABLET */
-
-@media (max-width: 1000px) {
-  header {
-    gap: 18px;
+@media (max-width: 800px) {
+  .site-header {
+    padding: 14px 5%;
+    flex-direction: column;
+    align-items: flex-start;
   }
 
-  nav {
-    gap: 14px;
+  .main-nav {
+    width: 100%;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 8px 0;
   }
 
-  nav a {
-    font-size: 10px;
-  }
-
-  header > .outline {
-    display: none;
-  }
-
-  .hero {
-    padding-inline: 6vw;
-  }
-}
-
-/* RESPONSIVE MOBILE */
-
-@media (max-width: 760px) {
-  header {
-    height: 68px;
-    padding: 0 19px;
-    gap: 12px;
-  }
-
-  .brand {
-    font-size: 19px;
-  }
-
-  .brand b {
-    width: 36px;
-    height: 36px;
-    font-size: 20px;
-  }
-
-  .brand small {
-    font-size: 7px;
-  }
-
-  .menu {
-    display: block;
-    margin-left: auto;
-    padding: 8px;
-    border: 0;
-    background: transparent;
-    color: var(--gold);
-    font-size: 24px;
-    cursor: pointer;
-  }
-
-  nav {
-    display: none;
-    position: absolute;
-    top: 67px;
-    left: 0;
-    right: 0;
-    margin: 0;
-    padding: 15px 23px 22px;
-    background: rgba(7,20,15,.98);
-    border-bottom: 1px solid var(--border);
-    backdrop-filter: blur(20px);
-  }
-
-  nav.open {
-    display: grid;
-    gap: 0;
-    animation: revealUp .25s ease both;
-  }
-
-  nav a {
-    padding: 13px 5px;
-    font-size: 12px;
-    border-bottom: 1px solid rgba(214,181,110,.1);
-  }
+  .main-nav a { white-space: nowrap; }
 
   .hero {
     min-height: auto;
-    grid-template-columns: 1fr;
-    padding: 75px 24px 35px;
-    text-align: center;
-  }
-
-  .hero h1 {
-    font-size: clamp(46px, 12vw, 67px);
-    letter-spacing: -2px;
-  }
-
-  .hero > div > p:not(.eyebrow) {
-    margin-inline: auto;
-  }
-
-  .hero-art {
-    height: 300px;
-    margin-top: 20px;
-    transform: scale(.85);
-  }
-
-  .cross {
-    right: 15%;
-  }
-
-  .trust {
-    gap: 15px 25px;
-    padding: 20px 12px;
-    font-size: 10px;
-  }
-
-  .readings,
-  .archive,
-  .verse,
-  .about {
-    padding: 70px 18px;
-  }
-
-  .picker {
+    padding: 65px 7%;
     flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
+    align-items: flex-start;
   }
 
-  .picker label {
+  .hero-bible-art {
     width: 100%;
+    height: 250px;
+    align-self: center;
   }
 
-  .picker input {
-    width: 100%;
-    min-height: 45px;
-  }
-
-  .picker button {
-    min-height: 43px;
-  }
-
-  .licensed,
-  .official {
-    padding: 23px 17px;
-  }
-
-  .licensed h3,
-  .official h3 {
-    font-size: 19px;
-  }
-
-  .reading div {
-    font-size: 14px;
-    line-height: 2.1;
-  }
-
-  .months {
-    grid-template-columns: 1fr;
-  }
-
-  footer {
-    flex-direction: column;
-    text-align: center;
-    padding: 35px 20px;
-  }
+  .readings-grid { gap: 16px; }
 }
 
-/* SMALL MOBILE */
+@media (max-width: 560px) {
+  .announcement { font-size: 11px; }
+  .site-header { min-height: auto; }
+  .main-nav { gap: 17px; }
+  .main-nav a { font-size: 11px; }
 
-@media (max-width: 380px) {
-  .brand {
-    font-size: 17px;
+  .hero {
+    padding: 52px 7% 35px;
   }
 
-  .hero h1 {
-    font-size: 43px;
+  .hero h1 { font-size: 35px; }
+  .hero-content > p { font-size: 14px; }
+
+  .hero-bible-art { height: 220px; }
+  .open-bible { width: 260px; height: 155px; }
+
+  .intro-section { padding: 60px 20px 40px; }
+  .readings-section { padding: 35px 17px 60px; }
+
+  .section-heading h2 { font-size: 22px; }
+  .cross-decoration { font-size: 35px; }
+
+  .readings-grid { grid-template-columns: 1fr; }
+
+  .reading-card { min-height: 190px; padding: 21px; }
+  .reading-full-text { padding: 16px; font-size: 15px; line-height: 2; }
+
+  .reflection-section, .archive-section {
+    padding: 60px 20px;
   }
 
-  .hero-art {
-    transform: scale(.75);
-    margin-inline: -25px;
-  }
+  .reflection-section p { font-size: 15px; }
 
-  .trust {
-    flex-direction: column;
-    align-items: center;
-  }
+  .archive-date-picker { flex-direction: column; }
+  .archive-date-picker input { width: 100%; max-width: 280px; }
 }
-
-/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
+  *, *::before, *::after {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
     transition-duration: .01ms !important;
-  }
-}
-
-/* =====================================
-   DAILYWORD - ANIMATED HOLY BIBLE
-===================================== */
-
-.hero-art {
-  perspective: 1200px;
-  isolation: isolate;
-}
-
-/* Orbital rings */
-
-.rays {
-  width: 370px;
-  height: 390px;
-  position: absolute;
-  border: none;
-  border-radius: 50%;
-  box-shadow: none;
-  animation: none;
-}
-
-.rays::before,
-.rays::after {
-  content: "";
-  position: absolute;
-  inset: 8%;
-  border: 1px solid rgba(214,181,110,.18);
-  border-radius: 50%;
-}
-
-.rays::before {
-  transform: rotate(-25deg) scaleX(1.15);
-  animation: orbitOne 12s linear infinite;
-}
-
-.rays::after {
-  inset: 15%;
-  transform: rotate(45deg) scaleX(1.3);
-  border-color: rgba(214,181,110,.3);
-  animation: orbitTwo 16s linear infinite;
-}
-
-/* Bible cover */
-
-.book {
-  position: absolute;
-  width: 225px;
-  height: 345px;
-  padding: 40px 25px;
-  gap: 20px;
-
-  background:
-    radial-gradient(ellipse at 50% 45%, #1b4731 0%, transparent 70%),
-    linear-gradient(125deg, #17432d, #092319 65%, #06170f);
-
-  color: #e7c77e;
-
-  border: 2px solid #a98a4e;
-  border-radius: 12px 17px 17px 8px;
-
-  outline: none;
-
-  box-shadow:
-    inset 0 0 0 5px rgba(214,181,110,.08),
-    inset 0 0 0 7px rgba(214,181,110,.13),
-    15px 25px 45px rgba(0,0,0,.45),
-    0 0 35px rgba(214,181,110,.08);
-
-  transform: rotateY(-9deg) rotateZ(-2deg);
-
-  animation: bibleFloat 5s ease-in-out infinite;
-  transform-style: preserve-3d;
-}
-
-/* Left Bible spine */
-
-.book::before {
-  content: "";
-  position: absolute;
-  top: -2px;
-  bottom: -2px;
-  left: 0;
-  width: 15px;
-
-  background: linear-gradient(
-    90deg,
-    #9d743b,
-    #d7b56b,
-    #79562d,
-    transparent
-  );
-
-  border-radius: 10px 0 0 8px;
-  box-shadow: 3px 0 8px rgba(0,0,0,.4);
-}
-
-/* Golden pages on right */
-
-.book::after {
-  content: "";
-  position: absolute;
-  top: 3px;
-  right: -12px;
-  width: 11px;
-  height: calc(100% - 6px);
-
-  background: linear-gradient(
-    90deg,
-    #c9a45c,
-    #f0dfad,
-    #b28d4d
-  );
-
-  border-radius: 0 3px 3px 0;
-  transform: translateZ(-8px);
-}
-
-/* Bible typography */
-
-.book small {
-  font: 500 8px 'DM Sans', sans-serif;
-  letter-spacing: 3px;
-  color: #c9a45c;
-}
-
-.book strong {
-  font: 700 38px 'Playfair Display', Georgia, serif;
-  letter-spacing: 3px;
-  color: #f0d99e;
-  text-shadow: 0 2px 10px rgba(214,181,110,.2);
-}
-
-.book em {
-  font-size: 40px;
-  font-style: normal;
-  color: #e2c47b;
-  text-shadow: 0 0 15px rgba(214,181,110,.3);
-}
-
-/* Floating cross */
-
-.cross {
-  top: 5px;
-  right: 18%;
-  font-size: 57px;
-  color: var(--gold-light);
-  animation: crossGlow 4s ease-in-out infinite;
-}
-
-/* Floating Bible animation */
-
-@keyframes bibleFloat {
-  0%, 100% {
-    transform: translateY(0) rotateY(-9deg) rotateZ(-2deg);
-  }
-
-  50% {
-    transform: translateY(-17px) rotateY(-4deg) rotateZ(1deg);
-  }
-}
-
-/* Orbital movement */
-
-@keyframes orbitOne {
-  from {
-    transform: rotate(0deg) scaleX(1.15);
-  }
-
-  to {
-    transform: rotate(360deg) scaleX(1.15);
-  }
-}
-
-@keyframes orbitTwo {
-  from {
-    transform: rotate(360deg) scaleX(1.3);
-  }
-
-  to {
-    transform: rotate(0deg) scaleX(1.3);
-  }
-}
-
-/* Cross glowing */
-
-@keyframes crossGlow {
-  0%, 100% {
-    opacity: .7;
-    text-shadow: 0 0 10px rgba(214,181,110,.2);
-  }
-
-  50% {
-    opacity: 1;
-    text-shadow: 0 0 30px rgba(214,181,110,.7);
-  }
-}
-
-/* Mobile adjustment */
-
-@media (max-width: 760px) {
-  .hero-art {
-    height: 340px;
-  }
-
-  .book {
-    width: 185px;
-    height: 280px;
-  }
-
-  .book strong {
-    font-size: 32px;
-  }
-
-  .rays {
-    transform: scale(.85);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .book,
-  .rays::before,
-  .rays::after,
-  .cross {
-    animation: none !important;
-  }
-}
-
-/* =========================================
-   DAILYWORD - PREMIUM HEADER & NAVIGATION
-========================================= */
-
-.dw-header {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  width: 100%;
-  min-height: 84px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 0 5%;
-  background: rgba(4, 19, 15, 0.96);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(215, 180, 106, 0.2);
-}
-
-/* BRAND */
-
-.dw-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-shrink: 0;
-  color: #fff;
-  text-decoration: none;
-}
-
-.dw-brand-icon {
-  width: 46px;
-  height: 46px;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(215, 180, 106, 0.65);
-  border-radius: 13px;
-  color: #d7b46a;
-  background: rgba(215, 180, 106, 0.08);
-  font-size: 25px;
-}
-
-.dw-brand-text {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.dw-brand-text strong {
-  color: #fff;
-  font-size: 23px;
-  font-weight: 800;
-  letter-spacing: -0.7px;
-}
-
-.dw-brand-text small {
-  color: #d7b46a;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 1.8px;
-}
-
-/* DESKTOP NAVIGATION */
-
-.dw-nav {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(12px, 1.7vw, 25px);
-}
-
-.dw-nav > a {
-  position: relative;
-  color: rgba(255, 255, 255, 0.78);
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-  transition: color 0.25s ease;
-}
-
-.dw-nav > a:not(.dw-mobile-cta)::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -9px;
-  width: 0;
-  height: 2px;
-  background: #d7b46a;
-  transition: width 0.25s ease;
-}
-
-.dw-nav > a:hover {
-  color: #d7b46a;
-}
-
-.dw-nav > a:hover::after {
-  width: 100%;
-}
-
-/* DESKTOP CTA */
-
-.dw-header-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  flex-shrink: 0;
-  padding: 13px 17px;
-  border: 1px solid #d7b46a;
-  border-radius: 7px;
-  background: #d7b46a;
-  color: #071d16;
-  font-size: 12px;
-  font-weight: 800;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: all 0.25s ease;
-}
-
-.dw-header-cta:hover {
-  background: transparent;
-  color: #d7b46a;
-  transform: translateY(-2px);
-}
-
-.dw-header-cta span {
-  font-size: 17px;
-}
-
-/* MOBILE MENU BUTTON */
-
-.dw-menu-toggle {
-  display: none;
-  width: 43px;
-  height: 43px;
-  place-items: center;
-  border: 1px solid rgba(215, 180, 106, 0.45);
-  border-radius: 9px;
-  background: rgba(215, 180, 106, 0.08);
-  color: #d7b46a;
-  font-size: 21px;
-  cursor: pointer;
-}
-
-.dw-mobile-cta {
-  display: none;
-}
-
-/* TABLET */
-
-@media (max-width: 1100px) and (min-width: 851px) {
-  .dw-header {
-    padding: 0 3%;
-    gap: 12px;
-  }
-
-  .dw-nav {
-    gap: 12px;
-  }
-
-  .dw-nav > a {
-    font-size: 11px;
-  }
-
-  .dw-brand-text strong {
-    font-size: 20px;
-  }
-
-  .dw-header-cta {
-    padding: 11px 12px;
-    font-size: 11px;
-  }
-}
-
-/* MOBILE */
-
-@media (max-width: 850px) {
-  .dw-header {
-    min-height: 72px;
-    padding: 0 5%;
-  }
-
-  .dw-brand-icon {
-    width: 42px;
-    height: 42px;
-  }
-
-  .dw-brand-text strong {
-    font-size: 21px;
-  }
-
-  .dw-menu-toggle {
-    display: grid;
-  }
-
-  .dw-header-cta {
-    display: none;
-  }
-
-  .dw-nav {
-    position: absolute;
-    top: 72px;
-    left: 0;
-    right: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: 10px 5% 22px;
-    background: #071d16;
-    border-bottom: 1px solid rgba(215, 180, 106, 0.22);
-    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.25);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateY(-10px);
-    transition:
-      opacity 0.25s ease,
-      transform 0.25s ease,
-      visibility 0.25s ease;
-  }
-
-  .dw-nav.dw-nav-open {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateY(0);
-  }
-
-  .dw-nav > a {
-    padding: 15px 8px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    font-size: 14px;
-  }
-
-  .dw-nav > a::after {
-    display: none;
-  }
-
-  .dw-nav .dw-mobile-cta {
-    display: block;
-    margin-top: 14px;
-    padding: 14px;
-    border: 1px solid #d7b46a;
-    border-radius: 7px;
-    background: #d7b46a;
-    color: #071d16;
-    text-align: center;
-    font-weight: 800;
-  }
-}
-
-/* ACCESSIBILITY */
-
-@media (prefers-reduced-motion: reduce) {
-  .dw-header *,
-  .dw-header *::before,
-  .dw-header *::after {
-    transition: none !important;
   }
 }
