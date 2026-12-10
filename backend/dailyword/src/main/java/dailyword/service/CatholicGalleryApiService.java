@@ -55,125 +55,65 @@ public class CatholicGalleryApiService {
             new ConcurrentHashMap<>();
 
     public SourceReadingResponse getReading(LocalDate date) {
+    try {
+        String slug = date.format(
+                java.time.format.DateTimeFormatter.ofPattern("ddMMyy")
+        );
 
-        try {
-            YearMonth month = YearMonth.from(date);
+        String sourceUrl =
+                "https://bible.catholicgallery.org/tamil-mass-reading/tr-"
+                        + slug + "/";
 
-            JsonNode monthlyData = getMonthlyData(month);
-            JsonNode dayData = monthlyData.get(date.toString());
+        ReadingTexts texts = fetchReadingTexts(sourceUrl);
 
-            if (dayData == null || dayData.isNull()) {
-                throw new ResponseStatusException(
-                        HttpStatus.NOT_FOUND,
-                        "Readings not available for " + date
-                );
-            }
-
-            String heading = getText(dayData, "heading");
-            String linkHtml = getText(dayData, "link");
-            String readingsHtml = getText(dayData, "readings");
-
-            String liturgicalDay = extract(
-                    DAY_PATTERN,
-                    readingsHtml
-            );
-
-            String sourceUrl = extractLink(linkHtml);
-
-            String firstReading = null;
-            String psalm = null;
-            String preGospel = null;
-            String gospel = null;
-
-            Matcher matcher = READING_PATTERN.matcher(readingsHtml);
-
-            while (matcher.find()) {
-                String label = cleanHtml(matcher.group(1));
-                String reference = cleanHtml(matcher.group(2));
-
-                switch (label) {
-                    case "முவா" -> firstReading = reference;
-                    case "பபா" -> psalm = reference;
-                    case "நமுவா" -> preGospel = reference;
-                    case "நவா" -> gospel = reference;
-                    default -> {
-                    }
-                }
-            }
-
-            if (sourceUrl == null || sourceUrl.isBlank()) {
-                throw new IllegalStateException(
-                        "Reading page URL not found"
-                );
-            }
-
-            ReadingTexts texts = fetchReadingTexts(sourceUrl);
-
-            return new SourceReadingResponse(
-                    date,
-                    liturgicalDay != null
-                            ? liturgicalDay
-                            : cleanHtml(heading),
-
-                    firstReading,
-                    psalm,
-                    preGospel,
-                    gospel,
-
-                    texts.firstReading(),
-                    texts.psalm(),
-                    texts.preGospel(),
-                    texts.gospel(),
-
-                    "Catholic Gallery",
-                    sourceUrl,
-                    "Source content belongs to Catholic Gallery. "
-                            + "Verify permission before republishing."
-            );
-
-        } catch (ResponseStatusException ex) {
-            throw ex;
-        } catch (Exception ex) {
-            ex.printStackTrace();
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_GATEWAY,
-                    "Unable to retrieve Catholic Gallery readings for "
-                            + date + ": " + ex.getMessage(),
-                    ex
-            );
-        }
+        return new SourceReadingResponse(
+                date,
+                texts.liturgicalDay(),
+                null, null, null, null,
+                texts.firstReading(),
+                texts.psalm(),
+                texts.preGospel(),
+                texts.gospel(),
+                "Catholic Gallery",
+                sourceUrl,
+                "Source content belongs to Catholic Gallery. Verify permission before republishing."
+        );
+    } catch (Exception ex) {
+        ex.printStackTrace();
+        throw new ResponseStatusException(
+                HttpStatus.BAD_GATEWAY,
+                "Unable to retrieve readings for " + date + ": " + ex.getMessage(),
+                ex
+        );
     }
-
+}
     private ReadingTexts fetchReadingTexts(String url)
-            throws java.io.IOException {
+        throws java.io.IOException {
 
-        Document document = Jsoup.connect(url)
-                .userAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36")
-                .timeout(20000)
-                .get();
+    Document document = Jsoup.connect(url)
+            .timeout(20000)
+            .get();
 
-        if (document.text().toLowerCase().contains("just a moment")
-                || document.select(
-                        "form#challenge-form, #challenge-running"
-                ).size() > 0) {
-            throw new IllegalStateException(
-                    "Catholic Gallery returned a Cloudflare challenge"
-            );
-        }
+    Element first = document.selectFirst("#read1");
+    Element psalm = document.selectFirst("#read2");
+    Element preGospel = document.selectFirst("#read5");
+    Element gospel = document.selectFirst("#read6");
+    Element day = document.selectFirst(".dayTitle");
 
-        Element first = document.selectFirst("#read1");
-        Element psalm = document.selectFirst("#read2");
-        Element preGospel = document.selectFirst("#read5");
-        Element gospel = document.selectFirst("#read6");
-
-        return new ReadingTexts(
-                extractParagraphs(first, ".readingTxt"),
-                extractPsalm(psalm),
-                extractParagraphs(preGospel, ".alleluiaTxt"),
-                extractParagraphs(gospel, ".readingTxt")
+    if (first == null || psalm == null || gospel == null) {
+        throw new IllegalStateException(
+                "Reading sections not found in Catholic Gallery page"
         );
     }
 
+    return new ReadingTexts(
+            day != null ? day.text() : null,
+            extractParagraphs(first, ".readingTxt"),
+            extractPsalm(psalm),
+            extractParagraphs(preGospel, ".alleluiaTxt"),
+            extractParagraphs(gospel, ".readingTxt")
+    );
+}
     private String extractParagraphs(
             Element section,
             String selector
@@ -314,10 +254,11 @@ public class CatholicGalleryApiService {
     }
 
     private record ReadingTexts(
-            String firstReading,
-            String psalm,
-            String preGospel,
-            String gospel
+        String liturgicalDay,
+        String firstReading,
+        String psalm,
+        String preGospel,
+        String gospel
     ) {
     }
 
