@@ -39,7 +39,7 @@ public class DailyReadingController {
     }
 
     // New Catholic Gallery monthly JSON feed API
-    @GetMapping("/source/{date}")
+    @GetMapping(value = "/source/{date}", produces = "application/json;charset=UTF-8")
     public ResponseEntity<SourceReadingResponse> getSourceReading(
             @PathVariable LocalDate date) {
 
