@@ -42,3 +42,11 @@ build/
 **/*.backup
 **/*.before-*
 **/*.all-design-backup
+
+# Local testing files
+/backend/dailyword/production.json
+/backend/dailyword/response.json
+/backend/dailyword/startup-log.txt
+
+# Local source backup
+/backend/dailyword/src-backup-20261214/
