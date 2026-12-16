@@ -82,7 +82,7 @@ public class TamilLectionaryService {
                     firstRefs.append(" / ");
 
                     if (text != null) {
-                        firstTexts.append("\n\nஅல்லது\n\n");
+                        firstTexts.append("\n\nÃ Â®â€¦Ã Â®Â²Ã Â¯ÂÃ Â®Â²Ã Â®Â¤Ã Â¯Â\n\n");
                     }
                 }
 
@@ -151,7 +151,7 @@ public class TamilLectionaryService {
     }
 
     private String getLiturgicalTitle(LocalDate date, String dayCode) {
-        if ("EW01-0Sun".equals(dayCode)) return "ஆண்டவரின் உயிர்ப்பு பெருவிழா";
+        if ("EW01-0Sun".equals(dayCode)) return "Ã Â®â€ Ã Â®Â£Ã Â¯ÂÃ Â®Å¸Ã Â®ÂµÃ Â®Â°Ã Â®Â¿Ã Â®Â©Ã Â¯Â Ã Â®â€°Ã Â®Â¯Ã Â®Â¿Ã Â®Â°Ã Â¯ÂÃ Â®ÂªÃ Â¯ÂÃ Â®ÂªÃ Â¯Â Ã Â®ÂªÃ Â¯â€ Ã Â®Â°Ã Â¯ÂÃ Â®ÂµÃ Â®Â¿Ã Â®Â´Ã Â®Â¾";
 
         List<Map<String, Object>> indiaRows = jdbc.queryForList(
                 "SELECT feast_ta, feast_type FROM generalcalendar__india WHERE feast_month = ? AND feast_date = ?",
@@ -184,6 +184,38 @@ public class TamilLectionaryService {
 
         if (!generalRows.isEmpty()) {
             return (String) generalRows.get(0).get("feast_ta");
+        }
+
+        return getTamilLiturgicalDay(dayCode);
+    }
+
+    private String getTamilLiturgicalDay(String dayCode) {
+        if (dayCode == null) return null;
+
+        if (dayCode.startsWith("AW")) {
+            String weekCode = dayCode.substring(2, 4);
+
+            String week = switch (weekCode) {
+                case "01" -> "முதல்";
+                case "02" -> "இரண்டாம்";
+                case "03" -> "மூன்றாம்";
+                case "04" -> "நான்காம்";
+                default -> null;
+            };
+
+            String weekday = null;
+
+            if (dayCode.endsWith("Sun")) weekday = "ஞாயிற்றுக்கிழமை";
+            else if (dayCode.endsWith("Mon")) weekday = "திங்கட்கிழமை";
+            else if (dayCode.endsWith("Tue")) weekday = "செவ்வாய்க்கிழமை";
+            else if (dayCode.endsWith("Wed")) weekday = "புதன்கிழமை";
+            else if (dayCode.endsWith("Thu")) weekday = "வியாழக்கிழமை";
+            else if (dayCode.endsWith("Fri")) weekday = "வெள்ளிக்கிழமை";
+            else if (dayCode.endsWith("Sat")) weekday = "சனிக்கிழமை";
+
+            if (week != null && weekday != null) {
+                return "திருவருகைக் காலம் " + week + " வாரம் – " + weekday;
+            }
         }
 
         return dayCode;
