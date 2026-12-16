@@ -79,7 +79,7 @@ function App() {
 
         if (!response.ok) {
           throw new Error(
-            `வாசகங்களைப் பெற முடியவில்லை. (${response.status})`
+            `à®µà®¾à®šà®•à®™à¯à®•à®³à¯ˆà®ªà¯ à®ªà¯†à®± à®®à¯à®Ÿà®¿à®¯à®µà®¿à®²à¯à®²à¯ˆ. (${response.status})`
           )
         }
 
@@ -89,7 +89,7 @@ function App() {
       } catch (err) {
         if (err.name !== 'AbortError') {
           console.error('Reading API error:', err)
-          setError(err.message || 'வாசகங்களைப் பெறுவதில் பிழை ஏற்பட்டது.')
+          setError(err.message || 'à®µà®¾à®šà®•à®™à¯à®•à®³à¯ˆà®ªà¯ à®ªà¯†à®±à¯à®µà®¤à®¿à®²à¯ à®ªà®¿à®´à¯ˆ à®à®±à¯à®ªà®Ÿà¯à®Ÿà®¤à¯.')
         }
       } finally {
         if (!controller.signal.aborted) {
@@ -162,29 +162,29 @@ function App() {
 
     if (adventMatch) {
       const weeks = {
-        AW01: 'முதல்',
-        AW02: 'இரண்டாம்',
-        AW03: 'மூன்றாம்',
-        AW04: 'நான்காம்',
+        AW01: 'à®®à¯à®¤à®²à¯',
+        AW02: 'à®‡à®°à®£à¯à®Ÿà®¾à®®à¯',
+        AW03: 'à®®à¯‚à®©à¯à®±à®¾à®®à¯',
+        AW04: 'à®¨à®¾à®©à¯à®•à®¾à®®à¯',
       }
 
       const days = {
-        Sun: 'ஞாயிறு',
-        Mon: 'திங்கள்',
-        Tue: 'செவ்வாய்',
-        Wed: 'புதன்',
-        Thu: 'வியாழன்',
-        Fri: 'வெள்ளி',
-        Sat: 'சனி',
+        Sun: 'à®žà®¾à®¯à®¿à®±à¯',
+        Mon: 'à®¤à®¿à®™à¯à®•à®³à¯',
+        Tue: 'à®šà¯†à®µà¯à®µà®¾à®¯à¯',
+        Wed: 'à®ªà¯à®¤à®©à¯',
+        Thu: 'à®µà®¿à®¯à®¾à®´à®©à¯',
+        Fri: 'à®µà¯†à®³à¯à®³à®¿',
+        Sat: 'à®šà®©à®¿',
       }
 
-      return `திருவருகைக் காலம் – ${weeks[adventMatch[1]]} வாரம், ${days[adventMatch[3]]}`
+      return `à®¤à®¿à®°à¯à®µà®°à¯à®•à¯ˆà®•à¯ à®•à®¾à®²à®®à¯ â€“ ${weeks[adventMatch[1]]} à®µà®¾à®°à®®à¯, ${days[adventMatch[3]]}`
     }
 
     const specialMatch = /^AW05-Dec(\d{2})$/.exec(value)
 
     if (specialMatch) {
-      return `திருவருகைக் காலம் – டிசம்பர் ${Number(specialMatch[1])}`
+      return `à®¤à®¿à®°à¯à®µà®°à¯à®•à¯ˆà®•à¯ à®•à®¾à®²à®®à¯ â€“ à®Ÿà®¿à®šà®®à¯à®ªà®°à¯ ${Number(specialMatch[1])}`
     }
 
     return code
@@ -205,37 +205,54 @@ function App() {
   const readings = [
     {
       number: '01',
-      title: 'முதல் வாசகம்',
+      title: 'à®®à¯à®¤à®²à¯ à®µà®¾à®šà®•à®®à¯',
       subtitle: 'FIRST READING',
       reference: firstReading,
       text: firstReadingText,
-      icon: '📖',
+      icon: 'ðŸ“–',
     },
     {
       number: '02',
-      title: 'பதிலுரைப் பாடல்',
+      title: 'à®ªà®¤à®¿à®²à¯à®°à¯ˆà®ªà¯ à®ªà®¾à®Ÿà®²à¯',
       subtitle: 'RESPONSORIAL PSALM',
       reference: psalm,
       text: psalmText,
-      icon: '🎵',
+      icon: 'ðŸŽµ',
     },
     {
       number: '03',
-      title: 'நற்செய்திக்கு முன் வாழ்த்தொலி',
+      title: 'à®¨à®±à¯à®šà¯†à®¯à¯à®¤à®¿à®•à¯à®•à¯ à®®à¯à®©à¯ à®µà®¾à®´à¯à®¤à¯à®¤à¯Šà®²à®¿',
       subtitle: 'GOSPEL ACCLAMATION',
       reference: null,
       text: preGospelText,
-      icon: '✨',
+      icon: 'âœ¨',
     },
     {
       number: '04',
-      title: 'நற்செய்தி வாசகம்',
+      title: 'à®¨à®±à¯à®šà¯†à®¯à¯à®¤à®¿ à®µà®¾à®šà®•à®®à¯',
       subtitle: 'GOSPEL',
       reference: gospel,
       text: gospelText,
-      icon: '✝️',
+      icon: 'âœï¸',
     },
-  ].filter(item => item.reference || item.text)
+  ]
+
+  if (secondReading || secondReadingText) {
+    readings.splice(1, 0, {
+      number: '02',
+      title: 'இரண்டாம் வாசகம்',
+      subtitle: 'SECOND READING',
+      reference: secondReading,
+      text: secondReadingText,
+      icon: '📖',
+    })
+  }
+
+  readings.forEach((item, index) => {
+    item.number = String(index + 1).padStart(2, '0')
+  })
+
+  const visibleReadings = readings.filter(item => item.reference || item.text)
 
   const isToday = selectedDate === today
 
@@ -255,51 +272,51 @@ return (
   <div className="app" id="home">
       <header className="site-header">
         <a href="#home" className="logo">
-          <span className="logo-icon">✝</span>
+          <span className="logo-icon">âœ</span>
           <span>
             <strong>DailyWord</strong>
-            <small>தினசரி திருப்பலி வாசகங்கள்</small>
+            <small>à®¤à®¿à®©à®šà®°à®¿ à®¤à®¿à®°à¯à®ªà¯à®ªà®²à®¿ à®µà®¾à®šà®•à®™à¯à®•à®³à¯</small>
           </span>
         </a>
 
         <nav className="main-nav">
-          <a href="#home">முகப்பு</a>
-          <a href="#readings">திருப்பலி வாசகங்கள்</a>
-          <a href="#archive">காப்பகம்</a>
-          <a href="#about">எங்களைப் பற்றி</a>
+          <a href="#home">à®®à¯à®•à®ªà¯à®ªà¯</a>
+          <a href="#readings">à®¤à®¿à®°à¯à®ªà¯à®ªà®²à®¿ à®µà®¾à®šà®•à®™à¯à®•à®³à¯</a>
+          <a href="#archive">à®•à®¾à®ªà¯à®ªà®•à®®à¯</a>
+          <a href="#about">à®Žà®™à¯à®•à®³à¯ˆà®ªà¯ à®ªà®±à¯à®±à®¿</a>
         </nav>
       </header>
 
       <section className="hero">
         <div className="hero-content">
-          <span className="eyebrow">GOD'S WORD · EVERY DAY</span>
+          <span className="eyebrow">GOD'S WORD Â· EVERY DAY</span>
 
           <h1>
-            இறைவார்த்தை
+            à®‡à®±à¯ˆà®µà®¾à®°à¯à®¤à¯à®¤à¯ˆ
             <br />
-            <span>நம் வாழ்வின் ஒளி</span>
+            <span>à®¨à®®à¯ à®µà®¾à®´à¯à®µà®¿à®©à¯ à®’à®³à®¿</span>
           </h1>
 
           <p>
-            ஒவ்வொரு நாளும் இறைவார்த்தையை வாசித்து,
-            இறைவனின் அன்பில் வளர்வோம்.
+            à®’à®µà¯à®µà¯Šà®°à¯ à®¨à®¾à®³à¯à®®à¯ à®‡à®±à¯ˆà®µà®¾à®°à¯à®¤à¯à®¤à¯ˆà®¯à¯ˆ à®µà®¾à®šà®¿à®¤à¯à®¤à¯,
+            à®‡à®±à¯ˆà®µà®©à®¿à®©à¯ à®…à®©à¯à®ªà®¿à®²à¯ à®µà®³à®°à¯à®µà¯‹à®®à¯.
           </p>
 
           <div className="hero-date">
-            <span>இன்றைய தேதி</span>
+            <span>à®‡à®©à¯à®±à¯ˆà®¯ à®¤à¯‡à®¤à®¿</span>
             <strong>{formatTamilDate(today)}</strong>
           </div>
 
           <a href="#readings" className="primary-button">
-            இன்றைய வாசகங்களைப் படிக்க
-            <span> →</span>
+            à®‡à®©à¯à®±à¯ˆà®¯ à®µà®¾à®šà®•à®™à¯à®•à®³à¯ˆà®ªà¯ à®ªà®Ÿà®¿à®•à¯à®•
+            <span> â†’</span>
           </a>
         </div>
         <div className="hero-bible-art" aria-hidden="true">
           <div className="bible-glow"></div>
           <div className="open-bible">
             <div className="bible-page bible-left">
-              <span className="bible-page-cross">✝</span>
+              <span className="bible-page-cross">âœ</span>
               <span className="bible-lines"></span>
               <span className="bible-lines"></span>
               <span className="bible-lines short"></span>
@@ -318,10 +335,10 @@ return (
 
       <section className="intro-section">
         <span className="section-eyebrow">DAILY MASS READINGS</span>
-        <h2>இன்றைய திருப்பலி வாசகங்கள்</h2>
+        <h2>à®‡à®©à¯à®±à¯ˆà®¯ à®¤à®¿à®°à¯à®ªà¯à®ªà®²à®¿ à®µà®¾à®šà®•à®™à¯à®•à®³à¯</h2>
         <p>
-          திருவிவிலியத்தின் இறைவார்த்தைகள் நமது அன்றாட
-          வாழ்விற்கு வழிகாட்டியாக இருக்கட்டும்.
+          à®¤à®¿à®°à¯à®µà®¿à®µà®¿à®²à®¿à®¯à®¤à¯à®¤à®¿à®©à¯ à®‡à®±à¯ˆà®µà®¾à®°à¯à®¤à¯à®¤à¯ˆà®•à®³à¯ à®¨à®®à®¤à¯ à®…à®©à¯à®±à®¾à®Ÿ
+          à®µà®¾à®´à¯à®µà®¿à®±à¯à®•à¯ à®µà®´à®¿à®•à®¾à®Ÿà¯à®Ÿà®¿à®¯à®¾à®• à®‡à®°à¯à®•à¯à®•à®Ÿà¯à®Ÿà¯à®®à¯.
         </p>
       </section>
 
@@ -334,25 +351,25 @@ return (
             </span>
 
             <h2>
-              {isToday ? 'இன்றைய வாசகங்கள்' : 'தேர்ந்தெடுத்த நாள் வாசகங்கள்'}
+              {isToday ? 'à®‡à®©à¯à®±à¯ˆà®¯ à®µà®¾à®šà®•à®™à¯à®•à®³à¯' : 'à®¤à¯‡à®°à¯à®¨à¯à®¤à¯†à®Ÿà¯à®¤à¯à®¤ à®¨à®¾à®³à¯ à®µà®¾à®šà®•à®™à¯à®•à®³à¯'}
             </h2>
 
             <p>{formatTamilDate(selectedDate)}</p>
           </div>
 
-          <span className="cross-decoration">✝</span>
+          <span className="cross-decoration">âœ</span>
         </div>
 
         {loading && (
           <div className="loading-message">
             <div className="loader"></div>
-            <p>இறைவார்த்தைகளைப் பெறுகிறோம்...</p>
+            <p>à®‡à®±à¯ˆà®µà®¾à®°à¯à®¤à¯à®¤à¯ˆà®•à®³à¯ˆà®ªà¯ à®ªà¯†à®±à¯à®•à®¿à®±à¯‹à®®à¯...</p>
           </div>
         )}
 
         {!loading && error && (
           <div className="error-message">
-            <h3>வாசகங்களைப் பெற முடியவில்லை</h3>
+            <h3>à®µà®¾à®šà®•à®™à¯à®•à®³à¯ˆà®ªà¯ à®ªà¯†à®± à®®à¯à®Ÿà®¿à®¯à®µà®¿à®²à¯à®²à¯ˆ</h3>
             <p>{error}</p>
 
             <button
@@ -360,7 +377,7 @@ return (
               className="primary-button"
               onClick={() => setReloadKey(value => value + 1)}
             >
-              மீண்டும் முயற்சிக்கவும்
+              à®®à¯€à®£à¯à®Ÿà¯à®®à¯ à®®à¯à®¯à®±à¯à®šà®¿à®•à¯à®•à®µà¯à®®à¯
             </button>
           </div>
         )}
@@ -369,13 +386,13 @@ return (
           <>
             {liturgicalDay && (
               <div className="liturgical-day">
-                <span>✝</span>
+                <span>âœ</span>
                 {displayLiturgicalDay}
               </div>
             )}
 
             <div className="readings-grid">
-              {readings.map((item, index) => (
+              {visibleReadings.map((item, index) => (
                 <article className="reading-card" key={item.title}>
                   <div className="reading-card-top">
                     <span className="reading-icon">{item.icon}</span>
@@ -405,7 +422,7 @@ return (
 
             {readings.length === 0 && (
               <div className="empty-message">
-                இந்த நாளுக்கான வாசகங்கள் கிடைக்கவில்லை.
+                à®‡à®¨à¯à®¤ à®¨à®¾à®³à¯à®•à¯à®•à®¾à®© à®µà®¾à®šà®•à®™à¯à®•à®³à¯ à®•à®¿à®Ÿà¯ˆà®•à¯à®•à®µà®¿à®²à¯à®²à¯ˆ.
               </div>
             )}
 
@@ -416,7 +433,7 @@ return (
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  மூல வாசகங்களைப் பார்க்க ↗
+                  à®®à¯‚à®² à®µà®¾à®šà®•à®™à¯à®•à®³à¯ˆà®ªà¯ à®ªà®¾à®°à¯à®•à¯à®• â†—
                 </a>
               </div>
             )}
@@ -427,7 +444,7 @@ return (
                 disabled={selectedDate <= '1900-01-01'}
                 onClick={() => selectDate(changeDate(selectedDate, -1))}
               >
-                ← முந்தைய நாள்
+                â† à®®à¯à®¨à¯à®¤à¯ˆà®¯ à®¨à®¾à®³à¯
               </button>
 
               <button
@@ -435,7 +452,7 @@ return (
                 disabled={isToday}
                 onClick={() => selectDate(changeDate(selectedDate, 1))}
               >
-                அடுத்த நாள் →
+                à®…à®Ÿà¯à®¤à¯à®¤ à®¨à®¾à®³à¯ â†’
               </button>
 
               {!isToday && (
@@ -443,7 +460,7 @@ return (
                   type="button"
                   onClick={() => selectDate(today)}
                 >
-                  இன்று
+                  à®‡à®©à¯à®±à¯
                 </button>
               )}
             </div>
@@ -453,21 +470,21 @@ return (
 
       <section className="reflection-section">
         <span className="section-eyebrow">A WORD TO REMEMBER</span>
-        <h2>இறைவார்த்தை நம் வாழ்வை மாற்றட்டும்</h2>
+        <h2>à®‡à®±à¯ˆà®µà®¾à®°à¯à®¤à¯à®¤à¯ˆ à®¨à®®à¯ à®µà®¾à®´à¯à®µà¯ˆ à®®à®¾à®±à¯à®±à®Ÿà¯à®Ÿà¯à®®à¯</h2>
         <p>
-          உமது வார்த்தை என் காலடிக்கு விளக்கும்,
-          என் பாதைக்கு ஒளியுமாயிருக்கிறது.
+          à®‰à®®à®¤à¯ à®µà®¾à®°à¯à®¤à¯à®¤à¯ˆ à®Žà®©à¯ à®•à®¾à®²à®Ÿà®¿à®•à¯à®•à¯ à®µà®¿à®³à®•à¯à®•à¯à®®à¯,
+          à®Žà®©à¯ à®ªà®¾à®¤à¯ˆà®•à¯à®•à¯ à®’à®³à®¿à®¯à¯à®®à®¾à®¯à®¿à®°à¯à®•à¯à®•à®¿à®±à®¤à¯.
         </p>
-        <span className="bible-reference">திருப்பாடல்கள் 119:105</span>
+        <span className="bible-reference">à®¤à®¿à®°à¯à®ªà¯à®ªà®¾à®Ÿà®²à¯à®•à®³à¯ 119:105</span>
       </section>
 
       <section className="archive-section" id="archive">
         <span className="section-eyebrow">READING ARCHIVE</span>
-        <h2>திருப்பலி வாசகங்கள் காப்பகம்</h2>
-        <p>தேதியைத் தேர்ந்தெடுத்து அந்த நாளின் வாசகங்களைப் படிக்கலாம்.</p>
+        <h2>à®¤à®¿à®°à¯à®ªà¯à®ªà®²à®¿ à®µà®¾à®šà®•à®™à¯à®•à®³à¯ à®•à®¾à®ªà¯à®ªà®•à®®à¯</h2>
+        <p>à®¤à¯‡à®¤à®¿à®¯à¯ˆà®¤à¯ à®¤à¯‡à®°à¯à®¨à¯à®¤à¯†à®Ÿà¯à®¤à¯à®¤à¯ à®…à®¨à¯à®¤ à®¨à®¾à®³à®¿à®©à¯ à®µà®¾à®šà®•à®™à¯à®•à®³à¯ˆà®ªà¯ à®ªà®Ÿà®¿à®•à¯à®•à®²à®¾à®®à¯.</p>
 
         <div className="archive-date-picker">
-          <label htmlFor="archive-date">தேதியைத் தேர்ந்தெடுக்கவும்</label>
+          <label htmlFor="archive-date">à®¤à¯‡à®¤à®¿à®¯à¯ˆà®¤à¯ à®¤à¯‡à®°à¯à®¨à¯à®¤à¯†à®Ÿà¯à®•à¯à®•à®µà¯à®®à¯</label>
 
           <input
             id="archive-date"
@@ -483,24 +500,24 @@ return (
           className="primary-button"
           onClick={goToReadings}
         >
-          வாசகங்களைப் பார்க்க →
+          à®µà®¾à®šà®•à®™à¯à®•à®³à¯ˆà®ªà¯ à®ªà®¾à®°à¯à®•à¯à®• â†’
         </button>
       </section>
 
       <section className="about-section" id="about">
         <span className="section-eyebrow">ABOUT DAILYWORD</span>
-        <h2>எங்களைப் பற்றி</h2>
+        <h2>à®Žà®™à¯à®•à®³à¯ˆà®ªà¯ à®ªà®±à¯à®±à®¿</h2>
         <p>
-          DailyWord என்பது தினசரி கத்தோலிக்க திருப்பலி
-          வாசகங்களைத் தமிழில் எளிதாக அணுக உதவும் ஒரு தளம்.
-          இறைவார்த்தையை தினமும் வாசித்து வாழ்வில் கடைப்பிடிப்போம்.
+          DailyWord à®Žà®©à¯à®ªà®¤à¯ à®¤à®¿à®©à®šà®°à®¿ à®•à®¤à¯à®¤à¯‹à®²à®¿à®•à¯à®• à®¤à®¿à®°à¯à®ªà¯à®ªà®²à®¿
+          à®µà®¾à®šà®•à®™à¯à®•à®³à¯ˆà®¤à¯ à®¤à®®à®¿à®´à®¿à®²à¯ à®Žà®³à®¿à®¤à®¾à®• à®…à®£à¯à®• à®‰à®¤à®µà¯à®®à¯ à®’à®°à¯ à®¤à®³à®®à¯.
+          à®‡à®±à¯ˆà®µà®¾à®°à¯à®¤à¯à®¤à¯ˆà®¯à¯ˆ à®¤à®¿à®©à®®à¯à®®à¯ à®µà®¾à®šà®¿à®¤à¯à®¤à¯ à®µà®¾à®´à¯à®µà®¿à®²à¯ à®•à®Ÿà¯ˆà®ªà¯à®ªà®¿à®Ÿà®¿à®ªà¯à®ªà¯‹à®®à¯.
         </p>
       </section>
 
       <footer className="site-footer">
-        <div className="footer-logo">✝ DailyWord</div>
-        <p>தினமும் இறைவார்த்தையில் வளர்வோம்</p>
-        <small>© {new Date().getFullYear()} DailyWord. All rights reserved.</small>
+        <div className="footer-logo">âœ DailyWord</div>
+        <p>à®¤à®¿à®©à®®à¯à®®à¯ à®‡à®±à¯ˆà®µà®¾à®°à¯à®¤à¯à®¤à¯ˆà®¯à®¿à®²à¯ à®µà®³à®°à¯à®µà¯‹à®®à¯</p>
+        <small>Â© {new Date().getFullYear()} DailyWord. All rights reserved.</small>
       </footer>
 
     </div>
