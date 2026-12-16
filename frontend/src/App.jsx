@@ -1,8 +1,8 @@
-﻿
+
 import { useEffect, useState } from 'react'
 import './App.css'
 
-const API = 'http://localhost:8080/api/readings/source'
+const API = 'https://dailyword-api.onrender.com/api/readings/source'
 
 const getToday = () => {
   const parts = new Intl.DateTimeFormat('en-CA', {
