@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 
-const API = `${import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'}/api/readings/source`
+const API = 'http://localhost:8080/api/readings/source'
 
 const getToday = () => {
   const parts = new Intl.DateTimeFormat('en-CA', {
@@ -108,6 +108,11 @@ function App() {
     'firstReadingReference',
   ])
 
+  const secondReading = getValue(reading, [
+    'secondReading',
+    'secondReadingReference',
+  ])
+
   const psalm = getValue(reading, [
     'psalm',
     'psalmReference',
@@ -125,6 +130,10 @@ function App() {
 
   const firstReadingText = getValue(reading, [
     'firstReadingText',
+  ])
+
+  const secondReadingText = getValue(reading, [
+    'secondReadingText',
   ])
 
   const psalmText = getValue(reading, [
@@ -145,6 +154,48 @@ function App() {
     'dayName',
   ])
 
+  const getTamilLiturgicalDay = (code) => {
+    const value = String(code || '')
+
+    const adventMatch =
+      /^(AW0[1-4])-([0-6])(Sun|Mon|Tue|Wed|Thu|Fri|Sat)/.exec(value)
+
+    if (adventMatch) {
+      const weeks = {
+        AW01: 'முதல்',
+        AW02: 'இரண்டாம்',
+        AW03: 'மூன்றாம்',
+        AW04: 'நான்காம்',
+      }
+
+      const days = {
+        Sun: 'ஞாயிறு',
+        Mon: 'திங்கள்',
+        Tue: 'செவ்வாய்',
+        Wed: 'புதன்',
+        Thu: 'வியாழன்',
+        Fri: 'வெள்ளி',
+        Sat: 'சனி',
+      }
+
+      return `திருவருகைக் காலம் – ${weeks[adventMatch[1]]} வாரம், ${days[adventMatch[3]]}`
+    }
+
+    const specialMatch = /^AW05-Dec(\d{2})$/.exec(value)
+
+    if (specialMatch) {
+      return `திருவருகைக் காலம் – டிசம்பர் ${Number(specialMatch[1])}`
+    }
+
+    return code
+  }
+
+  const liturgicalTitle = getValue(reading, [
+    'liturgicalTitle',
+  ])
+
+  const displayLiturgicalDay =
+    liturgicalTitle || getTamilLiturgicalDay(liturgicalDay)
   const sourceUrl = getValue(reading, [
     'sourceUrl',
     'url',
@@ -319,16 +370,16 @@ return (
             {liturgicalDay && (
               <div className="liturgical-day">
                 <span>✝</span>
-                {liturgicalDay}
+                {displayLiturgicalDay}
               </div>
             )}
 
             <div className="readings-grid">
-              {readings.map(item => (
-                <article className="reading-card" key={item.number}>
+              {readings.map((item, index) => (
+                <article className="reading-card" key={item.title}>
                   <div className="reading-card-top">
                     <span className="reading-icon">{item.icon}</span>
-                    <span className="reading-number">{item.number}</span>
+                    <span className="reading-number">{String(index + 1).padStart(2, '0')}</span>
                   </div>
 
                   <span className="reading-subtitle">
